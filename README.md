@@ -1,48 +1,41 @@
-# eco-government-realtime-api
+# ECO Government Realtime API
 
-A typed realtime HTTP API with in-memory persistence, request validation, and health reporting.
+A small TypeScript API for publishing public-service availability observations and streaming updates with Server-Sent Events (SSE). The in-memory event log, page sizes, request sizes, and open stream count are bounded; monotonically increasing cursors support replay and detect expired history.
 
-## Domain
+## Run locally
 
-This repository implements a concrete public administration design around cases and process-step records.
-
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
-
-```powershell
+```sh
 npm ci
+npm run check
+npm run lint
+npm test
+npm run build
 npm start
 ```
 
-- `GET /health`
-- `GET /cases`
-- `POST /cases`
+The server listens on `127.0.0.1:4174` by default; set `PORT` to change it.
+
+## HTTP API
+
+- `GET /health` — process status, latest cursor, retained observation count, and active streams.
+- `GET /observations?after=0&limit=100` — cursor-based page; `limit` is 1–200. Returns `nextCursor`, `latestCursor`, and `hasMore`.
+- `POST /observations` — create a public service observation; body is capped at 16 KiB.
+- `GET /events?after=0` — SSE stream replaying retained events after the cursor. Reconnect with `Last-Event-ID`.
 
 Example:
 
-```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/cases
+```sh
+curl -sS -X POST http://127.0.0.1:4174/observations \
+  -H 'content-type: application/json' \
+  -d '{"serviceId":"permit-desk","serviceName":"Permit desk","status":"limited","waitMinutes":18,"message":"Reduced counter hours"}'
 ```
 
-## Tests
+Observation fields are `serviceId`, `serviceName`, status (`available`, `limited`, or `closed`), optional `waitMinutes` (0–1,440), and an optional public-facing message (240 characters maximum). The API adds a server timestamp and opaque increasing cursor. It accepts no citizen identifiers or arbitrary extra fields.
 
-```powershell
-npm ci
-npm test
-npm run check
-```
+The default retained event log is 5,000 observations and concurrent SSE streams are capped at 100. If a cursor predates retained history, REST and SSE requests return `410 cursor_expired` with the oldest and latest available cursors. Oversized pages and future/invalid cursors are rejected.
 
-## Scope
+See [architecture](docs/architecture.md) and the [documentation index](docs/index.html).
 
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+## Deployment and scope
+
+This starter has in-memory, process-local state and no authentication, external broker, or durable store. It binds to loopback by default and is not suitable for direct public deployment without an authenticated trusted ingestion boundary, TLS, durable event storage, rate limits, and operational monitoring.

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bounded cursor-based public service observations and Server-Sent Events for government services.">
+    <title>ECO Government Realtime API</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b4d; background: #f3f7fa; }
+      body { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.6; }
+      main { padding: 2rem; background: white; border: 1px solid #d8e2eb; border-radius: 1rem; }
+      h1 { line-height: 1.15; color: #123b62; }
+      code { padding: .15rem .35rem; background: #edf3f8; border-radius: .25rem; }
+      a { color: #075e9b; }
+      .endpoints { padding-left: 1.25rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>ECO-SYS · Public service transparency</p>
+      <h1>Government Realtime API</h1>
+      <p>Publish service availability updates and deliver live observations through Server-Sent Events. Bounded event history and resumable cursors make reconnects explicit and predictable.</p>
+      <h2>Endpoints</h2>
+      <ul class="endpoints">
+        <li><code>POST /observations</code> — record availability, wait time, and a short public notice.</li>
+        <li><code>GET /observations?after=0&amp;limit=100</code> — page through retained observations.</li>
+        <li><code>GET /events?after=0</code> — subscribe to SSE updates; resume with <code>Last-Event-ID</code>.</li>
+        <li><code>GET /health</code> — check process and bounded state.</li>
+      </ul>
+      <p>The process retains up to 5,000 events and accepts at most 100 simultaneous event streams. It binds to loopback by default and uses in-memory state.</p>
+      <p><a href="architecture.md">Architecture and cursor semantics</a> · <a href="../README.md">Project README</a> · <a href="https://github.com/simoouahbiGHALINOA/eco-government-realtime-api">Source repository</a></p>
+    </main>
+  </body>
+</html>
