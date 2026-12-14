@@ -1,3 +1,25 @@
+<!-- ECO-SYS LICENSE BRANDING START -->
+<p align="center">
+  <a href="https://docs.github.com/en/site-policy"><img src="./public/assets/GIT.png"
+         alt="Git"
+         width="116"
+         height="61"
+         style="object-fit:contain; vertical-align:middle; margin:12px 30px;"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.0661619230.com"><img src="./public/assets/LOGOO.png"
+         alt="ECO-SYS"
+         width="116"
+         height="116"
+         style="object-fit:scale-down; vertical-align:middle; margin:0px 0px;"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://opensource.org/licenses/MIT"><img src="./public/assets/MIT.png"
+         alt="MIT License"
+         width="116"
+         height="61"
+         style="object-fit:contain; vertical-align:middle; margin:12px 30px;"></a>
+</p>
+<!-- ECO-SYS LICENSE BRANDING END -->
+
 <div align="center">
 
 # eco-government-realtime-api
@@ -24,6 +46,21 @@ replace its project or claim features that are not implemented here.
 - public/ - static assets, when used by this project.
 - .github/workflows/ - repository automation and CI.
 - LICENSE.md - the license terms applying to this repository.
+
+## Source language metrics
+
+<!-- language-metrics:start -->
+| Language | Equal starter share | Measured source share | Files | File types | Starter |
+|----------|---------------------|-----------------------|-------|------------|---------|
+| 🦀 Rust | 12.5% | 0.8% | 1 | `.rs` | [Open](./starters/rust/README.md) |
+| 🐹 Go | 12.5% | 0.7% | 2 | `.go` | [Open](./starters/go/README.md) |
+| 🐍 Python | 12.5% | 1.6% | 4 | `.py` | [Open](./starters/python/README.md) |
+| 🔷 TypeScript | 12.5% | 53.1% | 28 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
+| ⚡ JavaScript | 12.5% | 18.1% | 8 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
+| 🗃️ SQL | 12.5% | 0.6% | 5 | `.sql` | [Open](./starters/sql/README.md) |
+| 🎨 CSS | 12.5% | 24.6% | 7 | `.css` | [Open](./starters/css/README.md) |
+| 🌐 HTML | 12.5% | 0.5% | 2 | `.html, .htm` | [Open](./starters/html/README.md) |
+<!-- language-metrics:end -->
 
 ## Development
 
